@@ -1,0 +1,29 @@
+{
+  "id": "com.clodhub.orders",
+  "name": "Orders",
+  "kind": "component",
+  "status": "example",
+  "package": "pkg:clod/com.clodhub/orders",
+  "version": "0.1.0",
+  "ports": [
+    {
+      "id": "transactional-state",
+      "name": "Transactional state",
+      "direction": "input",
+      "kind": "interface",
+      "type": "com.clodhub/transactional-state",
+      "version": "1.0.0",
+      "required": true,
+      "cardinality": "one"
+    },
+    {
+      "id": "orders",
+      "name": "Orders",
+      "direction": "output",
+      "kind": "interface",
+      "type": "com.clodhub/orders",
+      "version": "1.0.0"
+    }
+  ],
+  "settings": []
+}

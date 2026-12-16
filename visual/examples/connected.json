@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "orders-connected",
+  "title": "Orders: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.orders",
+      "name": "Orders",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/orders",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "transactional-state",
+          "name": "Transactional state",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/transactional-state",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "orders",
+          "name": "Orders",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/orders",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "orders",
+          "name": "Orders",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/orders",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "transactional-state",
+          "name": "Transactional state",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/transactional-state",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Orders",
+      "definition": "com.clodhub.orders",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "orders"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "orders"
+      }
+    },
+    {
+      "source": {
+        "instance": "consumer",
+        "port": "transactional-state"
+      },
+      "target": {
+        "instance": "component",
+        "port": "transactional-state"
+      }
+    }
+  ]
+}
